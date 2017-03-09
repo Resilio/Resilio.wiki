@@ -45,3 +45,23 @@ After all these changes, we can reboot the raspberry and connect via ssh so we n
 We connect to the raspberry with the user 'pi'. The default password for this user is 'raspberry'. We changed it for out 'la de sempre'.
 
 `ssh pi@hostname`
+
+User pi has sudo privileges but if we want to work as root, we always can `sudo su -`.
+
+## Install Docker service
+
+An automated script maintained by the Docker project will create a systemd service file and copy the relevant Docker binaries into /usr/bin.
+
+`curl -sSL get.docker.com | bash`
+
+## Configure Docker
+
+We first should enable the Docker service to start when we boot the raspberry.
+
+`systemctl enable docker`
+
+Now we can reboot the Rapsberry or start manually the service:
+
+`systemctl start docker`
+
+# On progress...
