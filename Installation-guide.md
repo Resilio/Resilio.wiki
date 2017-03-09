@@ -1,8 +1,8 @@
 # Installation guide
 
-## Formating the micro SD card
+## Preparing the SD card
 
-To install our OS we used the LibreELEC USB-SD Creator wich can be found [here](https://libreelec.tv/downloads/) and the version 4.4.34-v7 of raspbian wich we downloaded from [here](https://www.raspberrypi.org/downloads/raspbian/).
+To install our OS we used the LibreELEC USB-SD Creator wich can be found [here](https://libreelec.tv/downloads/) and the version 4.4.34-v7 of Raspbian wich we downloaded from [here](https://www.raspberrypi.org/downloads/raspbian/).
 
 ## First changes on the OS
 
@@ -16,9 +16,9 @@ If we don't want to reboot we can start the service doing, but we will reboot th
 
 `systemctl start sshd`
 
-### Change ip
+### Change IP
 
-We gave a static ip from the router, but we can also set it from the raspberry itself editing the file _/etc/dhcpcd.conf_.
+We gave a static IP from the router, but we can also set it from the raspberry itself editing the file _/etc/dhcpcd.conf_.
 
 We should add this to the end of the file:
 
@@ -30,5 +30,18 @@ static routers=192.168.0.1
 static domain_name_servers=192.168.0.1
 ```
 
+### Change hostname
 
+We edited the file _/etc/hostname_ to change the hostname.
 
+### Visibility of the other nodes by hostname
+
+Editing the file /etc/hosts we linked the other nodes names to their respective IPs.
+
+After all these changes, we can reboot the raspberry and connect via ssh so we no longer need a monitor.
+
+## Connect with SSH
+
+We connect to the raspberry with the user 'pi'. The default password for this user is 'raspberry'. We changed it for out 'la de sempre'.
+
+`ssh pi@hostname`
