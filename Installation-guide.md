@@ -48,7 +48,7 @@ We connect to the raspberry with the user 'pi'. The default password for this us
 
 User pi has sudo privileges but if we want to work as root, we always can `sudo su -`.
 
-## Using Docker
+## Docker Swarm
 
 ### Install Docker service
 
