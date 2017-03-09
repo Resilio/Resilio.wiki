@@ -48,13 +48,15 @@ We connect to the raspberry with the user 'pi'. The default password for this us
 
 User pi has sudo privileges but if we want to work as root, we always can `sudo su -`.
 
-## Install Docker service
+## Using Docker
+
+### Install Docker service
 
 An automated script maintained by the Docker project will create a systemd service file and copy the relevant Docker binaries into /usr/bin.
 
 `curl -sSL get.docker.com | bash`
 
-## Configure Docker
+### Configure Docker
 
 We first should enable the Docker service to start when we boot the raspberry.
 
