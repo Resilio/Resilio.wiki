@@ -22,11 +22,13 @@ We gave a static ip from the router, but we can also set it from the raspberry i
 
 We should add this to the end of the file:
 
-`interface eth0
+`
+interface eth0
 
 static ip_address=192.168.0.10/24
 static routers=192.168.0.1
-static domain_name_servers=192.168.0.1`
+static domain_name_servers=192.168.0.1
+`
 
 
 
