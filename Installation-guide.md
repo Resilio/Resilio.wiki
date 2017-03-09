@@ -66,4 +66,37 @@ Now we can reboot the Rapsberry or start manually the service:
 
 `systemctl start docker`
 
-# On progress...
+The Docker client can only be used by root or members in the docker group. We can add the user pi to the docker group to make the work easier:
+
+`usermod -aG docker pi`
+
+### Start the Docker Swarm
+
+Run on the master:
+
+`docker swarm init --advertise-addr <MANAGER-IP>`
+
+To verify:
+
+`docker node ls`
+
+To add a worker:
+
+```
+docker swarm join-token worker
+To add a worker to this swarm, run the following command:
+
+    docker swarm join \
+    --token SWMTKN-1-0tvrk2ci39e4s84ov5gaqe0z91j39hc94pu3gzot4vyswfm95a-0iw6vp0mc0gncneqgq1fdrs1b \
+    192.168.0.155:2377
+```
+
+So in this case, we should run:
+
+```
+docker swarm join \
+--token SWMTKN-1-0tvrk2ci39e4s84ov5gaqe0z91j39hc94pu3gzot4vyswfm95a-0iw6vp0mc0gncneqgq1fdrs1b \
+192.168.0.155:2377
+```
+
+# In progress...
