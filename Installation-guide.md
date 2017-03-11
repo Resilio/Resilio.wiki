@@ -8,11 +8,13 @@ To install our OS we used the LibreELEC USB-SD Creator wich can be found [here](
 
 ### Enable ssh login
 
-The first thing we did was enable the sshd service to allow the remote work. So we can login to the raspberry with the pi user, and then do a `sudo su -`
+The first thing we did was enable the sshd service to allow the remote work, so we can login to the raspberry with the pi user, with the following commands:
+
+ `sudo su -`
 
 `systemctl enable sshd`
 
-If we don't want to reboot we can start the service doing, but we will reboot the raspberry after all the initial changes:
+If we don't want to reboot we can start the service with the following command, but we will reboot the raspberry after all the initial changes:
 
 `systemctl start sshd`
 
@@ -38,15 +40,15 @@ We edited the file _/etc/hostname_ to change the hostname.
 
 Editing the file /etc/hosts we linked the other nodes names to their respective IPs.
 
-After all these changes, we can reboot the raspberry and connect via ssh so we no longer need a monitor.
+After all these changes, a monitor is no longer needed and we'll be able to work via ssh.
 
 ## Connect with SSH
 
-We connect to the raspberry with the user 'pi'. The default password for this user is 'raspberry'. We changed it for out 'la de sempre'.
+We connect to the raspberry with the user 'pi'. The default password for this user is 'raspberry'. We changed it for our 'la de sempre'.
 
 `ssh pi@hostname`
 
-User pi has sudo privileges but if we want to work as root, we always can `sudo su -`.
+User pi has sudo privileges but if we want to work as root, we can always do `sudo su -`.
 
 ## Docker Swarm
 
@@ -62,7 +64,7 @@ We first should enable the Docker service to start when we boot the raspberry.
 
 `systemctl enable docker`
 
-Now we can reboot the Rapsberry or start manually the service:
+Now we'll proceed to start the service:
 
 `systemctl start docker`
 
@@ -107,7 +109,7 @@ Run this from the master:
 
 `docker service create --name ping hypriot/rpi-alpine-scratch ping google.com`
 
-We can update the number of tasks running, for example to 10:
+We can update the number of replicas running, for example to 10:
 
 `docker service update ping --replicas 10`
 
